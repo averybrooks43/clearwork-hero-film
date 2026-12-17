@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearWork hero film</title>
+<meta name="claude:search" content="A looping, single-shot animation for the ClearWork home page on a bright blue stage. A question is typed and discovery runs, documents fly in and orbit a gem, a live interview surfaces something nobody wrote down, a finished process document draws itself, and the same finding lands in a rollout plan, in code and in a live AI agent. A named reviewer opens the source on the way. It has a pause button and clickable chapters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1b3f;--muted:#51618a;--line:#dbe3f3;--blue:#2563eb;--navy:#0d3a99;--pen:#ffe14d;--ok:#0e9f6e;--font:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0d2f8a;color:var(--ink);font-family:var(--font)}
+.wrap{max-width:1232px;margin:0 auto;padding:16px}
+.demo{position:relative;width:100%;aspect-ratio:1200/750;overflow:hidden;border-radius:16px;background:#1742b8}
+.embed,.embed body{background:transparent}
+.embed .wrap{max-width:none;padding:0}
+.stage{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;overflow:hidden;background:radial-gradient(900px 620px at 50% 54%,#2f6bf2 0%,#1c4bcc 45%,#12349a 100%)}
+.world{position:absolute;inset:0;perspective:1500px;transform-origin:600px 400px}
+#fx{position:absolute;inset:0;width:1200px;height:750px;pointer-events:none}
+.abs{position:absolute}
+.hid{visibility:hidden;opacity:0}
+
+/* Captions: one line, each word rises out of a mask. */
+.cap{position:absolute;left:0;top:44px;width:1200px;text-align:center;color:#fff;font-size:50px;line-height:1.2;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.cap span{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .08em}
+.cap i{display:inline-block;font-style:normal}
+
+/* 1 · the request */
+.ask{left:150px;top:270px;width:900px;height:220px;background:#fff;border-radius:26px;box-shadow:0 40px 90px rgba(4,16,64,.45);padding:34px 38px}
+.ask .q{font-size:38px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;height:50px;line-height:50px}
+.ask .q b{display:inline-block;width:3px;height:40px;background:var(--blue);vertical-align:-7px;margin-left:3px}
+.ask .row{position:absolute;left:38px;right:30px;bottom:28px;display:flex;align-items:center;justify-content:space-between;font-size:19px;color:var(--muted)}
+.run{background:var(--blue);color:#fff;font-size:24px;font-weight:700;border-radius:14px;padding:15px 28px}
+.cur{left:0;top:0;width:34px;height:40px;z-index:30}
+
+/* The gem, a persistent character */
+.gem{left:500px;top:314px;width:200px;height:171px;z-index:100}
+.gem svg{width:100%;height:100%;overflow:visible;display:block}
+
+/* 2 · the sources */
+.src{left:0;top:0;width:150px;height:184px;background:#fff;border-radius:12px;box-shadow:0 16px 36px rgba(4,16,64,.35);padding:14px;font-size:15px;font-weight:600;line-height:1.25;visibility:hidden;will-change:transform}
+.src em{display:inline-block;font-style:normal;font-size:13px;font-weight:700;color:#fff;border-radius:5px;padding:2px 7px;margin-bottom:9px}
+.src u{display:block;height:6px;border-radius:3px;background:#dfe7f6;margin-top:8px}
+.src svg{display:block;margin-top:12px}
+.count{left:400px;top:646px;width:400px;text-align:center;color:#fff;font-size:26px;font-weight:600}
+.gap{height:54px;border-radius:27px;padding:0 26px;line-height:54px;background:var(--pen);color:var(--ink);font-size:23px;font-weight:700;white-space:nowrap;box-shadow:0 14px 34px rgba(4,16,64,.35);z-index:120}
+
+/* 3 and 4 · two faces of one card: the live interview, then the finished document */
+.card{left:70px;top:160px;width:1060px;height:500px;background:#fff;border-radius:22px;box-shadow:0 44px 100px rgba(4,16,64,.48);overflow:hidden;backface-visibility:hidden}
+.tile{left:28px;top:28px;width:330px;height:444px;border-radius:16px;background:linear-gradient(#5b93ff,#2f66ea);overflow:hidden;color:#fff}
+.tile .who{position:absolute;left:20px;bottom:16px;font-size:21px;font-weight:700;line-height:1.25}
+.tile .who small{display:block;font-size:17px;font-weight:500}
+.tile .shade{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,rgba(6,24,84,.8))}
+.live{position:absolute;left:18px;top:18px;height:34px;line-height:34px;border-radius:17px;padding:0 15px 0 13px;background:rgba(6,24,84,.6);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.live::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff4d4d;margin-right:9px;vertical-align:0}
+.talk{left:396px;top:34px;width:630px}
+.ai{display:flex;gap:14px;align-items:center;font-size:23px;font-weight:500;color:var(--muted);height:48px}
+.ai .dot{width:48px;height:48px;flex:none}
+.said{margin-top:22px;font-size:37px;line-height:1.32;font-weight:700;letter-spacing:-.02em}
+.said i{font-style:normal}
+.said mark{color:inherit;background:linear-gradient(var(--pen),var(--pen)) no-repeat 0 50%/0% 92%;border-radius:4px}
+.wave{left:396px;top:318px;width:630px;height:60px;display:flex;align-items:center;gap:5px}
+.wave b{flex:1;height:100%;border-radius:4px;background:var(--blue);transform:scaleY(.08)}
+.also{left:396px;top:404px;width:630px;display:flex;gap:12px}
+.also div{flex:1;height:68px;border-radius:12px;background:#eef3fd;padding:9px 14px;font-size:19px;font-weight:600;line-height:1.35}
+.also div{position:relative}.also em{position:absolute;right:12px;top:12px;height:20px;display:flex;align-items:center;gap:3px}.also u{width:4px;height:20px;border-radius:2px;background:var(--blue)}
+.also small{display:block;font-size:17px;font-weight:500;color:var(--muted)}
+
+.doc h2{margin:0;font-size:34px;line-height:1.12;font-weight:800;letter-spacing:-.025em}
+.dl{left:40px;top:38px;width:490px}
+.dl .by{font-size:18px;color:var(--muted);margin:12px 0 20px}
+.dl p{margin:0 0 15px;font-size:21px;line-height:1.4}
+.dl sup{display:inline-block;font-size:16px;line-height:1;font-weight:700;color:var(--blue);margin-left:3px;vertical-align:6px}
+.dl p.hot{background:var(--pen);border-radius:8px;margin:0 -10px 15px;padding:6px 10px}
+.pop{position:absolute;left:0;top:100%;width:490px;background:#fff;border:1px solid #c3d1f0;border-radius:12px;box-shadow:0 18px 44px rgba(4,16,64,.3);padding:14px 18px;font-size:19px;line-height:1.4;z-index:5}
+.pop b{display:block;font-size:17px;margin-bottom:4px;color:var(--blue)}
+.rev{left:0;top:0;z-index:210;white-space:nowrap}
+.rev svg{display:block;width:34px;height:40px}
+.rev span{position:absolute;left:26px;top:34px;background:var(--navy);color:#fff;font-size:18px;font-weight:700;border-radius:8px;padding:6px 12px;box-shadow:0 8px 20px rgba(4,16,64,.35)}
+.seal{left:40px;bottom:36px;height:46px;line-height:46px;padding:0 20px;border-radius:23px;background:#e4f7ef;color:#04724d;font-size:19px;font-weight:700}
+.flow{left:566px;top:34px;width:464px;height:432px;background:#f1f5fe;border-radius:16px}
+.flow svg{position:absolute;inset:0;width:100%;height:100%}
+.flow path{fill:none;stroke:#7d97d4;stroke-width:3}
+.n{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #b9c9ee;border-radius:10px;height:46px;line-height:42px;padding:0 16px;font-size:18px;font-weight:600;white-space:nowrap}
+.n.ask2{background:var(--navy);border-color:var(--navy);color:#fff;border-radius:23px}
+.chip,.slot{height:46px;line-height:46px;padding:0 17px;border-radius:10px;background:var(--pen);color:var(--ink);font-size:20px;font-weight:700;white-space:nowrap}
+.chip{left:0;top:0;z-index:200;box-shadow:0 12px 34px rgba(4,16,64,.4)}
+.flow .slot{position:absolute;transform:translate(-50%,-50%)}
+.yn{position:absolute;font-size:16px;font-weight:600;color:var(--muted)}
+
+/* 5 · put to work */
+.use{top:338px;width:350px;height:336px;border-radius:20px;background:#fff;box-shadow:0 30px 70px rgba(4,16,64,.42);padding:24px 24px}
+.use h3{margin:0 0 16px;font-size:27px;font-weight:800;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center}
+.use h3 small{font-size:15px;font-weight:700;border-radius:14px;padding:5px 12px;background:#e4f7ef;color:#04724d;letter-spacing:0}
+.use .slot{display:inline-block;height:42px;line-height:42px;font-size:19px}
+.bar{margin-bottom:13px;font-size:18px;font-weight:600}
+.bar i{display:block;height:12px;border-radius:6px;background:#e5ecfa;margin-top:7px;overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:6px;background:var(--blue);transform-origin:0 50%}
+.code{background:#0a1a4a;color:#dce7ff}
+.code h3{color:#fff}
+.code pre{margin:0;font:500 18px/42px "JetBrains Mono",ui-monospace,Menlo,monospace;white-space:pre;font-variant-ligatures:none}
+.code .slot{font-family:inherit;font-size:18px;padding:0 10px;margin-left:20px}
+.code .ok{font-size:18px;font-weight:700;color:#7ff0c0;margin-top:14px}
+.step{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;height:42px;margin-bottom:13px}
+.step svg{flex:none}
+
+/* 6 · the line */
+.end{left:0;top:402px;width:1200px;text-align:center;color:#fff}
+.end h1{margin:0;font-size:74px;line-height:1.08;font-weight:800;letter-spacing:-.04em}
+.end p{margin:20px 0 0;font-size:31px;font-weight:500;color:#dbe7ff}
+.brand{left:0;top:322px;width:1200px;text-align:center;color:#fff;font-size:36px;font-weight:800;letter-spacing:-.02em}
+
+.prog{position:absolute;left:120px;right:120px;bottom:8px;display:flex;gap:8px;z-index:400}
+.prog button{flex:1;height:24px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.prog button::before,.prog i{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:rgba(255,255,255,.28)}
+.prog i{background:#fff;transform:scaleX(0);transform-origin:0 50%}
+#pp{position:absolute;right:22px;bottom:0;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;z-index:401;opacity:.85}
+#pp:focus-visible,.prog button:focus-visible{outline:3px solid #fff;outline-offset:1px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="demo" id="demo"><div class="stage" id="stage">
+  <div class="world" id="world">
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <div class="abs ask hid" id="ask"><div class="q"><span id="q"></span><b id="caret"></b></div><div class="row"><span>ClearWork will read, ask and write it up.</span><span class="run" id="run">Run discovery</span></div></div>
+
+    <div id="srcs"></div>
+    <div class="abs count hid" id="count"><span id="cnt">0</span> sources read</div>
+    <div class="abs gem hid" id="gem"></div>
+    <div class="abs gap hid" id="gap1">Who handles a two-day start?</div>
+    <div class="abs gap hid" id="gap2">What if the form is wrong?</div>
+    <div class="abs gap hid" id="gap3">Who signs off on admin rights?</div>
+
+    <div class="abs card hid" id="talk">
+      <div class="abs tile">
+        <svg viewBox="0 0 330 444" width="330" height="444" aria-hidden="true">
+          <rect x="0" y="0" width="330" height="444" fill="none"/>
+          <g fill="#7aa8ff"><g transform="translate(0 46)"><rect x="22" y="84" width="84" height="10" rx="3"/><rect x="30" y="50" width="13" height="34"/><rect x="47" y="42" width="11" height="42"/><rect x="62" y="56" width="16" height="28"/></g><rect x="236" y="134" width="72" height="10" rx="3"/><rect x="246" y="102" width="48" height="32" rx="3"/></g>
+          <g id="man"><path d="M28 444c4-92 52-128 137-128s133 36 137 128z" fill="#12307f"/><path d="M128 300h74v36c0 22-74 22-74 0z" fill="#c98a62"/><path d="M128 318c24 18 50 18 74 0v12c-22 20-52 20-74 0z" fill="#b1744e"/><path d="M103 198c0-52 28-78 62-78s62 26 62 78c0 66-30 112-62 112s-62-46-62-112z" fill="#dba079"/><path d="M98 208c-8-74 26-108 70-108 46 0 76 32 64 108-8-34-18-50-34-56-28 10-60 6-76 0-14 10-20 26-24 56z" fill="#2b1d1a"/><g fill="#2b1d1a"><ellipse cx="141" cy="214" rx="6" ry="7"/><ellipse cx="189" cy="214" rx="6" ry="7"/><path d="M128 194c8-7 18-7 25-2M177 192c8-5 18-5 25 2" fill="none" stroke="#2b1d1a" stroke-width="5" stroke-linecap="round"/></g><ellipse id="mouth" cx="165" cy="268" rx="17" ry="8" fill="#7c2f2a"/><path d="M165 222v22l-9 4" fill="none" stroke="#b1744e" stroke-width="4" stroke-linecap="round"/><path d="M96 214C88 116 242 116 234 214" fill="none" stroke="#f2f6ff" stroke-width="9"/><rect x="84" y="198" width="24" height="46" rx="11" fill="#f2f6ff"/><rect x="222" y="198" width="24" height="46" rx="11" fill="#f2f6ff"/><path d="M96 242c2 36 24 44 46 42" fill="none" stroke="#f2f6ff" stroke-width="6" stroke-linecap="round"/></g>
+        </svg>
+        <div class="shade"></div><div class="live">Live <span id="clock">4:07</span></div>
+        <div class="who">Marcus Webb<small>Helpdesk technician</small></div>
+      </div>
+      <div class="abs talk"><div class="ai"><span class="dot" id="dot"></span><span id="aiq">Who handles a two-day start?</span></div><div class="said" id="said"></div></div>
+      <div class="abs wave" id="wave"></div>
+      <div class="abs also" id="also"><div>Dana Ruiz<em><u></u><u></u><u></u><u></u></em><small>Also live, HR</small></div><div>Priya Shah<em><u></u><u></u><u></u><u></u></em><small>Also live, security</small></div><div>Tom Okafor<em><u></u><u></u><u></u><u></u></em><small>Also live, hiring</small></div></div>
+    </div>
+
+    <div class="abs card doc hid" id="doc">
+      <div class="abs dl"><h2 id="dh">How IT access really runs</h2><div class="by" data-l>10 sources, 4 interviews, every line linked</div>
+        <p data-l>Requests go in five days before the start date.<sup>(3)</sup></p>
+        <p data-l>Priya in IT security signs off on admin rights.<sup>(12)</sup></p>
+        <p data-l>If the form is wrong, HR fixes it the same day.<sup>(13)</sup></p>
+        <p id="hot" class="hot">For a two-day start, the helpdesk lends a laptop off the shelf and swaps it later.<sup id="c11">(11)</sup></p>
+        <div class="pop hid" id="pop"><b>Marcus Webb, live interview, 4:08</b>“I grab a loaner off the shelf and swap it later. Nobody ever wrote that down.”</div></div>
+      <div class="abs seal" id="seal">✓ Checked by Nora Lindqvist, process owner</div>
+      <div class="abs flow"><svg viewBox="0 0 464 432" aria-hidden="true">
+        <path d="M232 58V112"/><path d="M232 158V180H108V222"/><path d="M232 158V180H334V222"/><path d="M334 268V300"/><path d="M108 268V390H232"/><path d="M334 346V390H232"/></svg>
+        <span class="n" style="left:232px;top:36px">Offer accepted</span><span class="n ask2" style="left:232px;top:134px">Starts in two days?</span>
+        <span class="yn" style="left:78px;top:184px">No</span><span class="yn" style="left:344px;top:184px">Yes</span>
+        <span class="n" style="left:108px;top:245px">Order a laptop</span><span class="slot" id="slot0" style="left:334px;top:245px">Loaner off the shelf</span>
+        <span class="n" style="left:334px;top:323px">Swap it later</span><span class="n" style="left:232px;top:390px">Ready on Day 1</span></div>
+    </div>
+
+    <div class="abs use hid" id="u1" style="left:45px"><h3>Implementation</h3>
+      <div class="bar">One request form<i><b></b></i></div><div style="margin-bottom:13px"><span class="slot" data-s>Loaner off the shelf</span><div class="bar" style="margin:0"><i><b></b></i></div></div><div class="bar">Helpdesks trained<i><b></b></i></div><div class="bar">Old form switched off<i><b></b></i></div></div>
+    <div class="abs use code hid" id="u2" style="left:425px"><h3>Development</h3>
+      <pre><span data-c>if (daysToStart &lt;= 2) {</span>
+<span class="slot" data-s>loanerOffTheShelf()</span>
+<span data-c>  swapLater(hire)</span>
+<span data-c>}</span></pre><div class="ok" id="ok">Rule from source (11)</div></div>
+    <div class="abs use hid" id="u3" style="left:805px"><h3>Your AI agent <small>Live</small></h3>
+      <div class="step" data-c>New hire starts in two days</div><div style="margin-bottom:13px"><span class="slot" data-s>Loaner off the shelf</span></div><div class="step" data-c><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#0e9f6e"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Laptop booked for Day 1</div>
+      <div class="step" data-c><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#0e9f6e"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Admin rights sent to Priya</div></div>
+
+    <div class="abs chip hid" id="chip">Loaner off the shelf</div><div class="abs chip hid" data-k>Loaner off the shelf</div><div class="abs chip hid" data-k>Loaner off the shelf</div><div class="abs chip hid" data-k>Loaner off the shelf</div>
+
+    <div class="abs brand hid" id="brand">ClearWork</div>
+    <div class="abs end"><h1 class="hid" id="eh">Know how the work gets done.</h1><p class="hid" id="ep">Then change it, build it, or hand it to an agent.</p></div>
+    <div class="abs rev hid" id="rev"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M3 2l25 22-12 1 7 12-6 3-7-13-7 8z" fill="#0d3a99" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg><span>Nora, process owner</span></div>
+    <svg class="abs cur hid" id="cur" viewBox="0 0 34 40" aria-hidden="true"><path d="M3 2l25 22-12 1 7 12-6 3-7-13-7 8z" fill="#0b1b3f" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
+  </div>
+  <div id="caps"></div>
+  <div class="prog" id="prog"></div>
+  <button id="pp" type="button" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path id="ppi" d="M3 2h4v14H3zM11 2h4v14h-4z" fill="currentColor"/></svg></button>
+</div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var all = function(sel, el){ return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
+  var stage = $('stage'), demo = $('demo'), scale = 1;
+  // ?embed (or ?embed=bare) strips the page around the film for an iframe. The shape is always 1200 by 750.
+  if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
+
+  var PEN = '#ffe14d', CX = 600, CY = 400;
+  // When each beat starts, in seconds. Everything below is timed from these.
+  var S = 2.5, T = 8.5, D = 14.7, U = 21.5, L = 26.9, END = 30.8;
+
+  // ---- The gem, drawn as separate facets so it can fly apart and assemble. ----
+  var FACETS = [['148,120 48,219 205,219','#8fb8ff'],['148,120 348,120 291,219 205,219','#e3eeff'],['348,120 448,219 291,219','#a9c8ff'],['48,219 205,219 248,462','#5c93ff'],['205,219 291,219 248,462','#bcd5ff'],['291,219 448,219 248,462','#3f7bf5']];
+  $('gem').innerHTML = '<svg viewBox="48 120 400 342" aria-hidden="true">' + FACETS.map(function(f){ return '<polygon points="' + f[0] + '" fill="' + f[1] + '" stroke="' + f[1] + '" stroke-width="1"/>'; }).join('') + '</svg>';
+  $('dot').innerHTML = '<svg viewBox="28 80 440 420" width="48" height="48" aria-hidden="true">' + ['#3b82f6','#60a5fa','#2563eb','#1d4ed8','#2563eb','#1e40af'].map(function(c, i){ return '<polygon points="' + FACETS[i][0] + '" fill="' + c + '"/>'; }).join('') + '</svg>';
+
+  // ---- The sources that fly in. ----
+  var LINES = '<u></u><u style="width:86%"></u><u></u><u style="width:60%"></u>';
+  var BARS = '<svg width="122" height="62"><g fill="#9db9f5"><rect x="0" y="30" width="20" height="32"/><rect x="25" y="14" width="20" height="48"/><rect x="50" y="38" width="20" height="24"/><rect x="75" y="4" width="20" height="58"/><rect x="100" y="22" width="20" height="40"/></g></svg>';
+  var SOUND = '<svg width="122" height="62"><g fill="#9db9f5">' + [18,34,52,26,44,60,30,48,20,38,14].map(function(h, i){ return '<rect x="' + i * 11 + '" y="' + (62 - h) / 2 + '" width="6" height="' + h + '" rx="3"/>'; }).join('') + '</g></svg>';
+  var ORG = '<svg width="122" height="62"><g fill="#9db9f5"><rect x="42" y="0" width="38" height="18" rx="3"/><rect x="0" y="42" width="34" height="18" rx="3"/><rect x="44" y="42" width="34" height="18" rx="3"/><rect x="88" y="42" width="34" height="18" rx="3"/></g><path d="M61 18V42M17 42V30H105V42" fill="none" stroke="#9db9f5" stroke-width="3"/></svg>';
+  var SRC = [['PDF','#d93636','Onboarding SOP 2019',LINES],['XLSX','#0b8457','Ticket export',BARS],['MP3','#7a3fe0','Kickoff call',SOUND],['PPTX','#c9501c','Org chart',ORG],['DOCX','#2563eb','Access policy',LINES],['PDF','#d93636','Audit findings',LINES],['CSV','#0b8457','Laptop stock',BARS],['VSDX','#2563eb','Old process map',ORG],['MP4','#7a3fe0','Team walkthrough',SOUND],['DOCX','#2563eb','Helpdesk notes',LINES]];
+  $('srcs').innerHTML = SRC.map(function(s){ return '<div class="abs src"><em style="background:' + s[1] + '">' + s[0] + '</em><div>' + s[2] + '</div>' + s[3] + '</div>'; }).join('');
+  var cards = all('.src');
+
+  // ---- The interview: each spoken word is its own span. ----
+  var SAY = 'I do. I grab a |loaner off the shelf| and swap it later. Nobody ever wrote that down.';
+  $('said').innerHTML = SAY.split('|').map(function(part, i){
+    var w = part.trim().split(' ').map(function(x){ return '<i>' + x + '</i>'; }).join(' ');
+    return i === 1 ? '<mark id="mark">' + w + '</mark>' : w;
+  }).join(' ');
+  $('wave').innerHTML = new Array(54).fill('<b></b>').join('');
+  var waves = all('#wave b'), minis = all('#also u');
+
+  // ---- Captions. ----
+  var CAPS = {
+    ask: 'Ask how the work really runs.', read: 'It reads everything you share.', gap: 'It finds what nobody wrote down.',
+    talk: 'Then it asks the people who know.', doc: 'Out comes the full write-up.', check: 'Your team checks it at the source.', use: 'Then your team builds from it.'
+  };
+  $('caps').innerHTML = Object.keys(CAPS).map(function(k){ return '<div class="cap" id="c-' + k + '">' + CAPS[k].split(' ').map(function(w){ return '<span><i>' + w + '</i></span>'; }).join(' ') + '</div>'; }).join('');
+
+  var BEATS = [['ask','The request',0],['read','The sources',S],['talk','The interview',T],['doc','The deliverable',D],['use','Put to work',U],['line','The line',L]];
+  var HOLD = { ask: 1.3, read: 8.2, talk: T + 5.1, doc: D + 5.2, use: L - 0.4, line: END - 0.8 };
+  $('prog').innerHTML = BEATS.map(function(b){ return '<button type="button" aria-label="Go to: ' + b[1] + '"><i></i></button>'; }).join('');
+  var segs = all('#prog i');
+
+  var clamp = gsap.utils.clamp(0, 1), outExpo = gsap.parseEase('expo.out'), inCubic = gsap.parseEase('power2.in'), inOut = gsap.parseEase('power2.inOut');
+  function rnd(n){ var x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
+
+  // ---- The canvas: drifting motes, bursts, rings, the chip's trail and the beams. A function of time, so any moment can be jumped to. ----
+  var cv = $('fx'), g = cv.getContext('2d'), trail = [], lastT = 0;
+  var RINGS = [[1.75,CX,CY,900,1.1],[2.0,CX,CY,620,1.0],[L+0.55,CX,255,1000,1.2],[L+0.75,CX,255,680,1.1]];
+  var BURSTS = [[2.15,CX,CY,90,420,'#ffffff'],[L+0.55,CX,255,140,620,'#ffffff']];
+  var beams = [];
+  function drawFx(t){
+    g.clearRect(0, 0, 1200, 750);
+    // Motes: they stream outward gently, and are pulled into the gem while it reads.
+    var pull = clamp((t - 2.4) / 0.8) * (1 - clamp((t - 5.9) / 0.6));
+    for (var i = 0; i < 150; i++){
+      var a = rnd(i) * 6.283, sp = 0.05 + rnd(i + 500) * 0.09, ph = (rnd(i + 900) + t * sp) % 1, r = 60 + ph * 760;
+      var fade = Math.sin(ph * 3.1416), size = 1 + rnd(i + 300) * 2.2 * (0.4 + ph);
+      if (pull > 0){ var ph2 = (rnd(i + 900) + t * sp * 6) % 1, r2 = 30 + (1 - ph2) * 760; drawStreak(a, r2, 10 + 46 * (1 - ph2), Math.sin(ph2 * 3.1416) * pull * 0.6); }
+      g.globalAlpha = fade * 0.5 * (1 - pull); g.fillStyle = '#fff';
+      g.beginPath(); g.arc(CX + Math.cos(a) * r, CY + Math.sin(a) * r * 0.75, size, 0, 6.3); g.fill();
+    }
+    // The bar breaks up into particles that fly to the centre and become the gem.
+    var k = (t - 1.7) / 0.75;
+    if (k > 0 && k < 1){
+      g.fillStyle = '#fff';
+      for (i = 0; i < 260; i++){
+        var sx = 150 + rnd(i + 40) * 900, sy = 270 + rnd(i + 80) * 220, kk = inOut(clamp(k * 1.35 - rnd(i + 7) * 0.35)), sw = (1 - kk) * kk * 260 * (rnd(i + 3) - 0.5);
+        g.globalAlpha = 0.9 * (1 - kk * 0.4); g.beginPath(); g.arc(sx + (CX - sx) * kk + sw, sy + (CY - sy) * kk + sw, 2 + rnd(i) * 3.4 * (1 - kk * 0.5), 0, 6.3); g.fill();
+      }
+    }
+    RINGS.forEach(function(q){ var p = (t - q[0]) / q[4]; if (p <= 0 || p >= 1) return; g.globalAlpha = (1 - p) * 0.75; g.strokeStyle = '#fff'; g.lineWidth = 12 * (1 - p) + 1; g.beginPath(); g.arc(q[1], q[2], outExpo(p) * q[3], 0, 6.3); g.stroke(); });
+    BURSTS.forEach(function(b, n){ var p = (t - b[0]) / 1.2; if (p <= 0 || p >= 1) return; g.fillStyle = b[5]; for (var j = 0; j < b[3]; j++){ var an = rnd(j + n * 77) * 6.283, d = outExpo(p) * b[4] * (0.25 + 0.75 * rnd(j + n * 31)); g.globalAlpha = (1 - p) * 0.95; g.beginPath(); g.arc(b[1] + Math.cos(an) * d, b[2] + Math.sin(an) * d + p * p * 60, 1.5 + 4 * rnd(j + 5) * (1 - p), 0, 6.3); g.fill(); } });
+    // Beams from the document to the three places it is used.
+    var on = clamp((t - U - 0.6) / 0.5) * (1 - clamp((t - L + 0.4) / 0.3));
+    if (on > 0) beams.forEach(function(b, n){
+      g.strokeStyle = '#fff'; g.lineWidth = 3; g.globalAlpha = 0.6 * on; g.beginPath(); g.moveTo(b[0], b[1]); g.bezierCurveTo(b[0], b[1] + 40, b[2], b[3] - 40, b[2], b[3]); g.stroke();
+      for (var j = 0; j < 5; j++){ var u = (j / 5 + t * 0.7 + n * 0.1) % 1, v = 1 - u, y1 = b[1] + 40, y2 = b[3] - 40; g.globalAlpha = on * Math.sin(u * 3.1416); g.fillStyle = PEN; g.beginPath(); g.arc(v*v*v*b[0] + 3*v*v*u*b[0] + 3*v*u*u*b[2] + u*u*u*b[2], v*v*v*b[1] + 3*v*v*u*y1 + 3*v*u*u*y2 + u*u*u*b[3], 5, 0, 6.3); g.fill(); }
+    });
+    // The highlighted finding leaves a trail while it travels.
+    if (t < lastT || t - lastT > 0.3) trail = [];
+    lastT = t;
+    all('.chip').forEach(function(c, n){ if (+gsap.getProperty(c, 'autoAlpha') > 0.5) trail.push([gsap.getProperty(c, 'x') + c.offsetWidth / 2, gsap.getProperty(c, 'y') + 23, t, n]); });
+    trail = trail.filter(function(q){ return t - q[2] < 0.45; });
+    trail.forEach(function(q){ var o = 1 - (t - q[2]) / 0.45; g.globalAlpha = o * 0.35; g.fillStyle = PEN; g.beginPath(); g.arc(q[0], q[1], 20 * o, 0, 6.3); g.fill(); });
+    g.globalAlpha = 1;
+  }
+  function drawStreak(a, r, len, alpha){
+    g.globalAlpha = alpha; g.strokeStyle = '#cfe0ff'; g.lineWidth = 2; g.beginPath();
+    g.moveTo(CX + Math.cos(a) * r, CY + Math.sin(a) * r * 0.75); g.lineTo(CX + Math.cos(a) * (r + len), CY + Math.sin(a) * (r + len) * 0.75); g.stroke();
+  }
+
+  // ---- The orbit: every source rushes past the camera, circles the gem, then is drawn in. ----
+  function outAt(i){ return 4.4 + i * 0.12; }
+  function drawSources(t){
+    var read = 0, kick = 0;
+    cards.forEach(function(c, i){
+      var ki = clamp((t - 2.45 - i * 0.1) / 1.25), ko = clamp((t - outAt(i)) / 0.65);
+      if (ko >= 1){ read++; kick = Math.max(kick, 1 - clamp((t - outAt(i) - 0.65) / 0.3)); }
+      if (ki <= 0 || ko >= 1){ c.style.visibility = 'hidden'; return; }
+      var e = outExpo(ki), o = inCubic(ko), R = (1 + (1 - e) * 2.1) * (1 - o);
+      var a = i / cards.length * 6.283 + (t - 2.45) * 0.75 - (1 - e) * 1.6 + o * 2.2, d = Math.sin(a);
+      var s = (0.82 + 0.24 * d) * (1 + (1 - e) * 1.9) * (1 - o * 0.86);
+      c.style.visibility = 'visible'; c.style.zIndex = d > 0 ? 110 + Math.round(d * 40) : 40 + Math.round(d * 30);
+      c.style.transform = 'translate(' + (CX + Math.cos(a) * 440 * R - 75) + 'px,' + (CY + d * 120 * R - 92) + 'px) scale(' + s + ') rotateY(' + (Math.cos(a) * -38) + 'deg) rotateZ(' + ((1 - e) * 60 * (rnd(i) - 0.5) + o * 50) + 'deg)';
+    });
+    $('cnt').textContent = read;
+    return kick;
+  }
+
+  function render(){
+    var t = tl.time(), kick = drawSources(t);
+    $('gem').firstChild.style.transform = 'translateY(' + Math.sin(t * 2.1) * 5 + 'px) scale(' + (1 + kick * 0.12) + ')';
+    if (t > T - 0.5 && t < D + 1){
+      waves.forEach(function(w, i){ var on = clamp((t - T - 1.45) / 0.2) * (1 - clamp((t - T - 4.7) / 0.4)); var env = Math.sin((i + 0.5) / 54 * 3.1416); w.style.transform = 'scaleY(' + (0.07 + on * env * 0.9 * Math.abs(Math.sin(t * 9 + i * 0.7) * Math.sin(t * 5.3 + i * 1.9))) + ')'; });
+      minis.forEach(function(w, i){ w.style.transform = 'scaleY(' + (0.2 + 0.8 * Math.abs(Math.sin(t * 6 + i * 1.7) * Math.sin(t * 3.7 + i * 0.9))) + ')'; });
+      var sp = t > T + 1.45 && t < T + 4.7 ? Math.abs(Math.sin(t * 13)) : 0.12;
+      $('mouth').setAttribute('ry', 3 + sp * 8);
+      $('man').setAttribute('transform', 'translate(0,' + Math.sin(t * 3) * 2.5 + ')');
+      $('clock').textContent = '4:' + String(7 + Math.floor(Math.max(0, t - T - 0.3))).padStart(2, '0');
+    }
+    drawFx(t);
+    BEATS.forEach(function(b, i){ var to = i + 1 < BEATS.length ? BEATS[i + 1][2] : END; segs[i].style.transform = 'scaleX(' + clamp((t - b[2]) / (to - b[2])) + ')'; });
+  }
+
+  var tl;
+  function build(){
+    // Where things rest, measured before anything moves.
+    function at(el){ var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: (r.left - s.left) / scale, y: (r.top - s.top) / scale, w: r.width / scale, h: r.height / scale }; }
+    var chip = $('chip'), clones = all('[data-k]'), cw = chip.offsetWidth;
+    var mark = at($('mark')), slot0 = at($('slot0')), slots = all('[data-s]').map(at), run = at($('run')), c11 = at($('c11'));
+    beams = slots.map(function(s, i){ return [510 + i * 90, 300, 220 + i * 380, 338]; });
+
+    tl = gsap.timeline({ repeat: -1, paused: true, defaults: { ease: 'power3.out' } });
+    function show(el, t, from, dur, ease){ tl.fromTo(el, Object.assign({ autoAlpha: 0 }, from), { autoAlpha: 1, x: 0, y: 0, z: 0, scale: 1, rotationX: 0, rotationY: 0, rotationZ: 0, duration: dur || 0.6, ease: ease || 'power3.out', immediateRender: true }, t); }
+    function cap(k, a, b){
+      var w = all('#c-' + k + ' i');
+      tl.fromTo(w, { yPercent: 120 }, { yPercent: 0, duration: 0.6, stagger: 0.06, ease: 'expo.out', immediateRender: true }, a);
+      tl.to(w, { yPercent: -120, duration: 0.35, stagger: 0.025, ease: 'power3.in' }, b);
+    }
+    BEATS.forEach(function(b){ tl.addLabel(b[0], b[2]); tl.addLabel(b[0] + '-hold', HOLD[b[0]]); });
+
+    // 1 · The request: already being typed when the film opens
+    cap('ask', 0, 1.75);
+    show('#ask', 0, { y: 60, scale: 0.92, rotationX: -24 }, 0.55, 'expo.out');
+    var Q = 'How do IT access requests really run?', ty = { n: 8 };
+    tl.fromTo(ty, { n: 8 }, { n: Q.length, duration: 0.9, ease: 'none', onUpdate: function(){ $('q').textContent = Q.slice(0, Math.round(ty.n)); } }, 0.1);
+    $('q').textContent = Q.slice(0, 8);
+    tl.fromTo('#cur', { autoAlpha: 0, x: 1120, y: 700 }, { autoAlpha: 1, x: run.x + run.w * 0.6, y: run.y + run.h * 0.55, duration: 0.75, ease: 'power3.inOut' }, 0.65);
+    tl.to('#run', { scale: 0.9, duration: 0.1 }, 1.48).to('#run', { scale: 1.08, duration: 0.14 }, 1.58);
+    tl.to('#cur', { autoAlpha: 0, duration: 0.15 }, 1.7);
+    tl.to('#world', { scale: 1.07, duration: 0.45, ease: 'power2.in' }, 1.45).to('#world', { scale: 1, duration: 0.9, ease: 'expo.out' }, 1.95);
+    tl.to('#ask', { scale: 0.02, rotationZ: 8, autoAlpha: 0, duration: 0.42, ease: 'power3.in' }, 1.68);
+
+    // The gem assembles from its facets, spinning.
+    var fac = all('#gem polygon');
+    tl.set('#gem', { autoAlpha: 1, x: 0, y: 0, scale: 1 }, 1.95);
+    fac.forEach(function(f, i){ var a = i * 1.05 + 0.4; tl.fromTo(f, { x: Math.cos(a) * 620, y: Math.sin(a) * 520, rotation: 260, opacity: 0, transformOrigin: '50% 50%' }, { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.75, ease: 'expo.out', immediateRender: true }, 1.95 + i * 0.03); });
+
+    // 2 · The sources; once the last one is in, the three questions they leave open
+    cap('read', S, 5.95);
+    show('#count', 4.75, { y: 20 }, 0.3);
+    tl.to('#count', { autoAlpha: 0, duration: 0.25 }, 6.6);
+    tl.to('#gem', { scale: 1.25, duration: 1.4, ease: 'power1.inOut' }, 4.6).to('#gem', { scale: 1.05, duration: 0.5, ease: 'back.out(3)' }, 6.2);
+    cap('gap', 6.35, T + 0.1);
+    [['#gap1', 735, 285], ['#gap2', 110, 360], ['#gap3', 725, 505]].forEach(function(q, i){
+      tl.fromTo(q[0], { autoAlpha: 0, x: 440, y: 373, scale: 0.1 }, { autoAlpha: 1, x: q[1], y: q[2], scale: 1, duration: 0.55, ease: 'back.out(1.7)' }, 6.5 + i * 0.25);
+      if (i) tl.to(q[0], { autoAlpha: 0, x: 440, y: 373, scale: 0.1, duration: 0.35, ease: 'power3.in' }, T - 0.15 + i * 0.04);
+    });
+
+    // 3 · The live interview: the first open question becomes Clarity's question
+    cap('talk', T + 0.45, D - 0.8);
+    var dot = at($('dot')), aq = at($('aiq'));
+    tl.to('#gem', { x: dot.x + 24 - 600, y: dot.y + 24 - 399.5, scale: 0.2, rotation: 360, duration: 0.75, ease: 'power3.inOut' }, T + 0.05).to('#gem', { autoAlpha: 0, duration: 0.15 }, T + 0.75);
+    show('#talk', T, { rotationY: 70, z: -900, x: 300 }, 1.05, 'expo.out');
+    tl.fromTo('#dot', { scale: 0 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' }, T + 0.7);
+    tl.to('#gap1', { x: aq.x - 26, y: aq.y + aq.h / 2 - 27, duration: 0.8, ease: 'power3.inOut' }, T + 0.1).to('#gap1', { autoAlpha: 0, duration: 0.3 }, T + 1.15);
+    tl.fromTo('#aiq', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, T + 1.1);
+    tl.fromTo('#said i', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, stagger: 0.175, ease: 'power2.out' }, T + 1.5);
+    tl.fromTo('#also div', { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.12 }, T + 0.95);
+    tl.fromTo('#mark', { backgroundSize: '0% 92%' }, { backgroundSize: '100% 92%', duration: 0.45, ease: 'power2.inOut' }, T + 4.6);
+    // The camera leans in on the words, which stay put because the push is centred on them.
+    var mx = mark.x + mark.w / 2, my = mark.y + mark.h / 2;
+    tl.set('#talk', { transformOrigin: (mx - 70) + 'px ' + (my - 160) + 'px' }, T + 1.1).to('#talk', { scale: 1.035, duration: 3.9, ease: 'sine.inOut' }, T + 1.15);
+
+    // The finding lifts off the page and the card turns over into the document.
+    var s1 = mark.w * 1.035 / cw;
+    tl.fromTo(chip, { autoAlpha: 0, x: mx - cw / 2, y: my - 23, scale: s1 }, { autoAlpha: 1, duration: 0.12, ease: 'none' }, D - 1.05);
+    tl.to(chip, { x: 335 - cw / 2, y: 552, scale: 1.75, rotation: -4, duration: 0.95, ease: 'power3.inOut' }, D - 0.9);
+    tl.to('#talk', { scale: 1, duration: 0.4, ease: 'power2.inOut' }, D - 0.75).set('#talk', { transformOrigin: '50% 50%' }, D - 0.34);
+    tl.to('#talk', { rotationY: -90, duration: 0.5, ease: 'power2.in' }, D - 0.3).set('#talk', { autoAlpha: 0 }, D + 0.2);
+    tl.fromTo('#doc', { autoAlpha: 0, rotationY: 90, x: 0, y: 0, z: 0, scale: 1 }, { autoAlpha: 1, rotationY: 0, duration: 1.0, ease: 'expo.out' }, D + 0.2);
+
+    // 4 · The deliverable writes and draws itself; the finding's own line appears only when the finding lands
+    cap('doc', D, D + 2.95); cap('check', D + 3.25, U - 0.2);
+    var HIT = D + 2.0;
+    show('#dh', D + 0.5, { y: 26 }, 0.5);
+    tl.fromTo('#doc [data-l]', { autoAlpha: 0, clipPath: 'inset(0 100% 0 0)' }, { autoAlpha: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.5, stagger: 0.2, ease: 'power2.inOut' }, D + 0.7);
+    var paths = all('#doc path'), nodes = all('#doc .n');
+    paths.forEach(function(p){ var n = p.getTotalLength(); p.style.strokeDasharray = n; });
+    [0.9,1.3,1.3,2.2,1.8,2.5].forEach(function(o, i){ tl.fromTo(paths[i], { strokeDashoffset: paths[i].getTotalLength() }, { strokeDashoffset: 0, duration: 0.35, ease: 'power2.inOut', immediateRender: true }, D + o); });
+    nodes.forEach(function(n, i){ tl.fromTo(n, { autoAlpha: 0, scale: 0.4, xPercent: -50, yPercent: -50, x: 0, y: 0 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'back.out(2.2)' }, D + [0.7,1.1,1.55,2.4,2.7][i]); });
+    tl.fromTo('#doc .yn', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, D + 1.6);
+    tl.to(chip, { x: slot0.x + slot0.w / 2 - cw / 2, y: slot0.y, scale: 1, rotation: 0, duration: 0.5, ease: 'power4.in' }, HIT - 0.5);
+    tl.set('#slot0', { autoAlpha: 0, xPercent: -50, yPercent: -50, x: 0, y: 0 }, 0).set('#slot0', { autoAlpha: 1 }, HIT).set(chip, { autoAlpha: 0 }, HIT + 0.01);
+    RINGS.push([HIT, slot0.x + slot0.w / 2, slot0.y + 23, 420, 0.9]); BURSTS.push([HIT, slot0.x + slot0.w / 2, slot0.y + 23, 70, 360, PEN]);
+    tl.fromTo('#slot0', { scale: 1.35 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1,0.45)', immediateRender: false }, HIT);
+    tl.to('#doc', { scale: 1.018, duration: 0.09, ease: 'power2.out' }, HIT).to('#doc', { scale: 1, duration: 0.4 }, HIT + 0.1);
+    tl.fromTo('#hot', { autoAlpha: 0, clipPath: 'inset(0 100% 0 0)' }, { autoAlpha: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'power2.inOut' }, HIT + 0.05).set('#hot', { clipPath: 'none' }, HIT + 0.65);
+    tl.fromTo('#doc sup', { scale: 0 }, { scale: 1, duration: 0.4, stagger: 0.12, ease: 'back.out(4)' }, HIT + 0.35);
+
+    // A named person opens the finding's source before it goes anywhere.
+    tl.fromTo('#rev', { autoAlpha: 0, x: 900, y: 690 }, { autoAlpha: 1, x: c11.x + c11.w * 0.75, y: c11.y + c11.h * 0.95, duration: 0.75, ease: 'power3.inOut' }, D + 3.1);
+    tl.to('#c11', { scale: 1.5, duration: 0.15 }, D + 3.85).to('#c11', { scale: 1.2, duration: 0.2 }, D + 4.0);
+    show('#pop', D + 3.95, { y: -14, scale: 0.94 }, 0.35);
+    tl.to('#rev', { x: 590, y: 470, duration: 0.6, ease: 'power2.inOut' }, D + 4.3);
+    tl.to('#pop', { autoAlpha: 0, duration: 0.2 }, D + 5.85).to('#c11', { scale: 1, duration: 0.2 }, D + 5.85);
+    show('#seal', D + 5.95, { scale: 0.5 }, 0.45, 'back.out(2)');
+    tl.to('#rev', { autoAlpha: 0, duration: 0.25 }, D + 6.35);
+
+    // 5 · One document, three places the team takes it; the same finding lands in each
+    cap('use', U + 0.1, L - 0.3);
+    tl.to('#doc', { scale: 0.31, y: -183, duration: 0.75, ease: 'expo.inOut' }, U - 0.1);
+    ['#u1', '#u2', '#u3'].forEach(function(u, i){
+      tl.fromTo(u, { autoAlpha: 0, y: 380, rotationX: -55, rotationY: (1 - i) * 24, scale: 0.8, x: 0 }, { autoAlpha: 1, y: 0, rotationX: 0, rotationY: 0, scale: 1, duration: 0.9, ease: 'expo.out' }, U + 0.35 + i * 0.12);
+    });
+    var slotEls = all('[data-s]');
+    clones.forEach(function(c, i){
+      var s = slots[i], t0 = U + 1.15 + i * 0.35;
+      c.textContent = slotEls[i].textContent;
+      var w = c.offsetWidth;
+      tl.fromTo(c, { autoAlpha: 0, x: CX - w / 2, y: 200, scale: 0.35 }, { autoAlpha: 1, duration: 0.1 }, t0);
+      tl.to(c, { x: s.x + s.w / 2 - w / 2, duration: 0.6, ease: 'power2.inOut' }, t0).to(c, { y: s.y + s.h / 2 - 23, duration: 0.6, ease: 'power3.in' }, t0).to(c, { keyframes: [{ scale: 1.4, duration: 0.32 }, { scale: s.w / w, duration: 0.28 }] }, t0);
+      tl.set(slotEls[i], { autoAlpha: 0 }, 0).set(slotEls[i], { autoAlpha: 1 }, t0 + 0.6).set(c, { autoAlpha: 0 }, t0 + 0.61);
+      tl.fromTo(slotEls[i], { scale: 1.2 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1,0.5)', immediateRender: false }, t0 + 0.6);
+      BURSTS.push([t0 + 0.6, s.x + s.w / 2, s.y + 21, 34, 230, PEN]);
+    });
+    all('#u1 b').forEach(function(b, i){ tl.fromTo(b, { scaleX: 0 }, { scaleX: [1, 1, 0.6, 0.25][i], duration: 0.8, ease: 'power2.inOut' }, U + [1.2, 1.9, 2.4, 2.8][i]); });
+    all('#u2 [data-c]').forEach(function(c, i){ tl.fromTo(c, { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.3 }, U + [1.0, 2.3, 2.5][i]); });
+    show('#ok', U + 3.0, { y: 12 }, 0.4);
+    all('#u3 [data-c]').forEach(function(c, i){ tl.fromTo(c, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.35 }, U + [1.0, 2.75, 3.4][i]); });
+
+    // 6 · Everything falls back into the gem, and the line
+    ['#doc', '#u1', '#u2', '#u3'].forEach(function(u, i){
+      tl.to(u, { x: [0, 380, 0, -380][i], y: [-155, -262, -262, -262][i], scale: 0.02, rotationZ: [0, 70, -40, -70][i], autoAlpha: 0, duration: 0.6, ease: 'power3.in' }, L - 0.1 + i * 0.05);
+    });
+    tl.set('#gem', { x: 0, y: -165, scale: 0, rotation: -200, autoAlpha: 1 }, L + 0.4).to('#gem', { scale: 0.78, rotation: 0, duration: 0.9, ease: 'elastic.out(1,0.6)' }, L + 0.45);
+    show('#brand', L + 0.75, { y: 16 }, 0.5);
+    show('#eh', L + 0.8, { scale: 1.35, y: 10 }, 0.7, 'expo.out');
+    show('#ep', L + 1.15, { y: 20 }, 0.5);
+    tl.to(['#gem', '#brand', '#eh', '#ep'], { autoAlpha: 0, y: '-=26', duration: 0.35, stagger: 0.02, ease: 'power2.in' }, END - 0.45);
+    tl.to({}, { duration: 0.01 }, END - 0.01);
+  }
+
+  function fit(){
+    scale = demo.clientWidth / 1200; stage.style.transform = 'scale(' + scale + ')';
+    var d = Math.min(2, (window.devicePixelRatio || 1) * scale); cv.width = 1200 * d; cv.height = 750 * d; g.setTransform(d, 0, 0, d, 0, 0);
+    if (tl) render();
+  }
+
+  // ---- Playback: one pause button, clickable chapters; it rests while hidden or out of view. ----
+  var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches, off = false;
+  function sync(){ if (paused || off || document.hidden) tl.pause(); else tl.play(); }
+  function label(){ $('pp').setAttribute('aria-label', paused ? 'Play' : 'Pause'); $('ppi').setAttribute('d', paused ? 'M4 2l12 7-12 7z' : 'M3 2h4v14H3zM11 2h4v14h-4z'); }
+  function start(){
+    fit(); build(); window.addEventListener('resize', fit);
+    all('#prog button').forEach(function(b, i){ b.addEventListener('click', function(){ tl.seek(BEATS[i][0] + (paused ? '-hold' : ''), false); }); });
+    $('pp').addEventListener('click', function(){ paused = !paused; label(); sync(); });
+    document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ off = !e[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(demo);
+    if (paused) tl.seek('use-hold', false);
+    label(); gsap.ticker.add(render); sync();
+    window.demoTimeline = tl;
+  }
+  // Type sizes decide where the finding lands, so wait for the fonts, but never long.
+  Promise.race([document.fonts.load('700 20px Inter').then(function(){ return document.fonts.ready; }), new Promise(function(r){ setTimeout(r, 1800); })]).then(start, start);
+})();
+</script>
+</body>
+</html>

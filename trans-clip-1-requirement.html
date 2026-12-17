@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The requirement nobody wrote down · ClearWork</title>
-<meta name="claude:search" content="A silent looping product clip of ClearWork for a transformation teams web page: dispatch and the field describe the same approval differently, the analyst has Clarity ask the field supervisor, the missing requirement is drafted with its sources, the analyst asks for a change in the chat and accepts it, and the process owner signs off.">
+<meta name="claude:search" content="A silent looping product clip of ClearWork for a transformation teams web page: dispatch and the field describe the same approval differently, the analyst has Clarity ask the field supervisor, the missing requirement is drafted with its sources, the analyst asks for a change in the chat and accepts it, and the process owner updates it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -264,7 +264,7 @@ body.mobile .state{margin-top:.65em}
                   </div>
                   <div class="state">
                     <div class="row"><span class="signed" data-appr><i data-tick></i>Accepted · Maya Chen, Business analyst</span></div>
-                    <div class="row" data-r2><span class="signed" data-sign><i data-tick></i>Signed off · Daniel Price, Field operations manager</span><span class="jira" data-jira><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Export ready for Jira</span></div>
+                    <div class="row" data-r2><span class="signed" data-sign><i data-tick></i>Updated by Daniel Price · Mon, Dec 14, 2:14 pm</span><span class="jira" data-jira><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Export ready for Jira</span></div>
                   </div>
                 </div>
               </div>
@@ -360,7 +360,7 @@ body.mobile .state{margin-top:.65em}
 
   // The chat column opens and folds as the app's does; the page takes the width it frees. On the narrow window it covers the page.
   var chat = $('[data-chat]'), pageIn = $('[data-pagein]'), unfold = $('[data-unfold]'), chatIn = $('.chat-in');
-  var OPEN_W = 380, FOLD_W = 60, IN_OPEN = 664, IN_FOLD = +pageIn.dataset.wide || 840;
+  var OPEN_W = 380, FOLD_W = 60, IN_OPEN = 664, IN_FOLD = pageIn ? +pageIn.dataset.wide || 840 : 840;
   function chatStart(open){
     if (MOBILE){ gsap.set(chat, { x: open ? 0 : 760 }); return; }
     gsap.set(chat, { width: open ? OPEN_W : FOLD_W }); gsap.set(pageIn, { width: open ? IN_OPEN : IN_FOLD });

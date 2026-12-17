@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The requirement nobody wrote down · ClearWork</title>
-<meta name="claude:search" content="A silent looping product clip of ClearWork for a transformation teams web page: dispatch and the field describe the same approval differently, the analyst has Clarity ask the field supervisor, the missing requirement is drafted with its sources, the analyst comments and it is revised, then the analyst approves and the process owner signs off.">
+<meta name="claude:search" content="A silent looping product clip of ClearWork for a transformation teams web page: dispatch and the field describe the same approval differently, the analyst has Clarity ask the field supervisor, the missing requirement is drafted with its sources, the analyst asks for a change in the chat and accepts it, and the process owner signs off.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -178,7 +178,7 @@ body.embed{background:transparent}
 .embed.bare .wrap{gap:0}
 .embed.bare .controls{display:none}
 
-/* Transformation clip: longer quotes on fixed line breaks, the requirement, the analyst's comment, the sign-off. */
+/* Transformation clip: longer quotes on fixed line breaks, the requirement, the analyst's change, the sign-off. */
 .lng .acct{flex:1 1 0}
 .lng .acct q{font-size:1.3em}
 .lng .also{color:var(--faint);font-size:.85em;margin-top:.5em;padding-top:.5em;border-top:1px solid var(--line)}
@@ -200,24 +200,12 @@ body.mobile .wide,body.mobile .lng .also{display:none}
 .crit i{font-style:normal;color:var(--faint);font-weight:600;width:1em}
 .crit .new{position:absolute;inset:0 auto 0 -.5em;width:24em;background:var(--ok-bg);border-left:3px solid #16a34a;border-radius:3px;z-index:0}
 .crit>*:not(.new){position:relative;z-index:1}
-.cmt{position:absolute;right:0;top:0;width:19.5em;background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 10px 30px rgba(15,23,42,.16);padding:.7em .85em .8em;z-index:3;line-height:1.4}
-.cmt .by{display:flex;align-items:center;gap:.55em;font-size:.9em;white-space:nowrap}
-.cmt .by b{color:var(--ink);font-weight:600}.cmt .by small{color:var(--faint);font-size:.9em}
-.ava{width:1.9em;height:1.9em;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.8em;font-weight:600;flex:none}
-.cmt .tx{min-height:2.8em;margin:.45em 0 .6em;color:var(--ink);font-weight:500}
-.cmt .ft{position:relative;height:1.9em}
-.cmt .ft>*{position:absolute;left:0;top:0}
 .btn{display:inline-flex;align-items:center;height:1.9em;padding:0 .9em;border-radius:5px;background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
-.cmt .ft .ai{gap:.45em;align-items:center;height:1.9em;color:var(--muted);font-size:1em}
-.cmt .ft .ai svg{margin:0}
 .state{position:relative;margin-top:.9em;display:flex;flex-direction:column;gap:.5em;height:5.2em}
 .state .row{position:relative;height:2.3em;display:flex;align-items:center;gap:.7em}
-.state .btn{position:absolute;left:0;top:.1em;height:2.1em}
 .state .signed{padding:.3em .75em}
 .jira{display:inline-flex;align-items:center;gap:.45em;border:1px solid #cbd5e1;border-radius:6px;padding:.3em .75em;color:var(--text);font-weight:500;white-space:nowrap;margin-left:auto}
 .jira svg{color:var(--blue)}
-/* On the phone cut the comment sits above the criteria, so the line it adds is seen landing. */
-body.mobile .cmt{left:0;right:0;top:auto;bottom:calc(100% + 2.7em);width:auto;font-size:1.08em}
 body.mobile .state{font-size:.93em}
 body.mobile .req .k{position:relative}
 body.mobile .jira{position:absolute;right:0;top:-.3em;font-size:1.02em}
@@ -230,9 +218,13 @@ body.mobile .req .say{font-size:1.34em;line-height:1.25;text-wrap:balance}
 body.mobile .req h3{margin:.8em 0 .3em;padding-top:.7em}
 body.mobile .crit{height:1.72em}
 body.mobile .state{margin-top:.65em}
-body.mobile .cmt{font-size:1em;padding:.6em .85em}
-body.mobile .cmt .tx{margin:.35em 0 .4em}
-.ava{font-size:.68em;width:2.2em;height:2.2em}
+
+/* The app's popup under a proposed change. */
+.crit .dec{z-index:3}
+.dec{position:absolute;left:1.7em;top:calc(100% + .3em);display:flex;gap:.35em;background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 8px 24px rgba(15,23,42,.16);padding:.35em;z-index:3;white-space:nowrap}
+.dec span{display:inline-flex;align-items:center;gap:.4em;height:1.85em;padding:0 .8em;border:1px solid #cbd5e1;border-radius:5px;font-weight:600;color:var(--text)}
+.dec [data-acc]{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink)}
+.sw{display:grid}.sw>span{grid-area:1/1}
 </style>
 </head>
 <body>
@@ -268,14 +260,10 @@ body.mobile .cmt .tx{margin:.35em 0 .4em}
                     <div class="crit" data-l><i>2</i><span>No approval, no credit issued.</span></div>
                     <div class="crit" data-l><i>3</i><span>The approver and the time are recorded.</span></div>
                     <div class="crit" data-c4><span class="new" data-new></span><i>4</i><span>Offline, the credit waits for approval.</span></div>
-                    <div class="cmt" data-cmt>
-                      <div class="by"><span class="ava">MC</span><b>Maya Chen</b><small>Business analyst</small></div>
-                      <div class="tx"><span data-ctyped></span></div>
-                      <div class="ft"><span class="btn" data-cbtn>Comment</span><span class="ai" data-crev data-ai>Revising REQ-7…</span><span class="ai" data-cdone style="color:var(--ok-ink);font-weight:600"><i data-tick></i>Added criterion 4</span></div>
-                    </div>
+                    <div class="dec" data-dec><span data-acc><i data-tick></i>Accept</span><span>Reject</span></div>
                   </div>
                   <div class="state">
-                    <div class="row"><span class="btn" data-abtn>Approve</span><span class="signed" data-appr><i data-tick></i>Approved · Maya Chen, Business analyst</span></div>
+                    <div class="row"><span class="signed" data-appr><i data-tick></i>Accepted · Maya Chen, Business analyst</span></div>
                     <div class="row" data-r2><span class="signed" data-sign><i data-tick></i>Signed off · Daniel Price, Field operations manager</span><span class="jira" data-jira><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6"/></svg>Sent to Jira · ENH-2214</span></div>
                   </div>
                 </div>
@@ -286,13 +274,16 @@ body.mobile .cmt .tx{margin:.35em 0 .4em}
             <div class="chat-in">
               <div class="chat-hd" data-chathd></div>
               <div class="chat-body">
-                <div class="step"><i data-tk></i><span>Drafted <b>ENH-2214 discovery</b><small>from 3 interviews and the credits policy</small></span></div>
+                <div class="step" data-before><i data-tk></i><span>Drafted <b>ENH-2214 discovery</b><small>from 3 interviews and the credits policy</small></span></div>
                 <div class="me" data-m1><p>Ask the field supervisor.</p></div>
                 <div class="ai" data-m2 data-ai><p>One question, to Grace Whitman.</p></div>
                 <div class="card" data-m3>
                   <div class="card-hd">Follow-up question</div>
                   <div class="card-row"><div class="r"><b>Grace Whitman</b><span class="st"><span class="a" data-a1>Sending…</span><span class="b" data-b1><i data-tick></i>Sent</span></span></div><small>Field supervisor</small>When a tech issues a credit over $50 on site, who approves it today?</div>
                 </div>
+                <div class="step" data-after><i data-tk></i><span>Drafted <b>REQ-7</b><small>with Grace Whitman’s answer</small></span></div>
+                <div class="me" data-m4><p>Also cover credits issued while the tablet is offline.</p></div>
+                <div class="ai" data-m5 data-ai><p class="sw"><span data-rev>Revising REQ-7…</span><span data-done>Added criterion 4. It’s marked for your review.</span></p></div>
               </div>
               <div class="composer" data-composer></div>
             </div>
@@ -386,6 +377,7 @@ body.mobile .cmt .tx{margin:.35em 0 .4em}
   // The ask: typed into the composer, sent with a click, landing as the reader's message.
   function ask(text, message, at, typing){
     var typed = $('[data-typed]'), ph = $('.composer .ph'), caret = $('.composer .caret'), send = $('.send');
+    var run = document.createElement('span'); typed.appendChild(run); typed = run;   // each ask types its own run, so a clip can hold several
     typed.innerHTML = text.split('').map(function(c){ return '<span style="display:none">' + c + '</span>'; }).join('');
     tl.set(ph, { autoAlpha: 0 }, at); tl.set(caret, { autoAlpha: 1 }, at);
     Array.prototype.forEach.call(typed.children, function(c, i){ tl.set(c, { display: 'inline' }, at + typing * i / text.length); });
@@ -433,7 +425,7 @@ body.mobile .cmt .tx{margin:.35em 0 .4em}
   }
 
   // One thread: dispatch and the field disagree, the analyst has the supervisor asked, the missing requirement is drafted,
-  // the analyst improves it and approves it, the process owner signs it off.
+  // the analyst asks for one change in the chat and accepts it, the process owner signs it off.
   var skip = document.getElementById('skip'), lines = box.querySelectorAll('[data-l]');
   chatStart(false);
   gsap.set([$('[data-appr]'), $('[data-sign]'), $('[data-jira]')], { transformOrigin: '0 50%' });
@@ -445,11 +437,13 @@ body.mobile .cmt .tx{margin:.35em 0 .4em}
   arrive($('[data-m3]'), click + 0.8);
   tl.to($('[data-a1]'), { autoAlpha: 0, duration: 0.15 }, click + 1.5); pop($('[data-b1]'), click + 1.55);
 
-  // Two days. Under the marker the chat folds and the requirement takes the page.
+  // Two days. Under the marker the requirement takes the page and the chat moves on to it (on the phone the chat makes way).
   var s = click + 2.9;
   tl.fromTo(skip, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, s);
   tl.fromTo(skip.firstElementChild, { scale: 0.92 }, { scale: 1, duration: 0.45, ease: 'back.out(1.7)' }, s);
-  chatMove(false, s + 0.4, 0.01);
+  if (MOBILE) chatMove(false, s + 0.4, 0.01);
+  ['[data-before]', '[data-m1]', '[data-m2]', '[data-m3]'].forEach(function(q){ tl.set($(q), { display: 'none' }, s + 0.42); });
+  tl.set($('[data-after]'), { display: 'none' }, 0); tl.set($('[data-after]'), { display: 'flex' }, s + 0.42);
   tl.set($('[data-open]'), { display: 'none' }, s + 0.42); tl.set($('[data-req]'), { display: 'flex' }, s + 0.42);
   tl.set($('[data-facts]'), { autoAlpha: 0 }, s + 0.42);
   tl.to(skip, { autoAlpha: 0, duration: 0.35 }, s + 1.0);
@@ -466,33 +460,30 @@ body.mobile .cmt .tx{margin:.35em 0 .4em}
     tl.fromTo(ripple, { autoAlpha: 0.7, scale: 0.4 }, { autoAlpha: 0, scale: 1.5, duration: 0.5, immediateRender: false }, at + 0.01);
   }
 
-  // The analyst's comment, typed beside the criteria, and the criterion it adds, marked as new.
-  var c = s + 4.5, text = 'Also cover credits issued while the tablet is offline.', typed = $('[data-ctyped]');
-  typed.innerHTML = text.split(' ').map(function(w){ return '<span style="white-space:nowrap">' + w.split('').map(function(ch){ return '<span data-ch style="opacity:0">' + ch + '</span>'; }).join('') + '</span>'; }).join(' ');
-  appear($('[data-cmt]'), c, 0.35);
-  var chs = typed.querySelectorAll('[data-ch]');
-  Array.prototype.forEach.call(chs, function(ch, i){ tl.set(ch, { opacity: 1 }, c + 0.35 + 1.15 * i / chs.length); });
-  var post = c + 1.85;
-  press($('[data-cbtn]'), post, true);
-  tl.to($('[data-cbtn]'), { autoAlpha: 0, duration: 0.2 }, post + 0.12); show($('[data-crev]'), post + 0.25, 0.2);
-  tl.to(cursor, { x: '+=120', y: '+=70', duration: 0.5, ease: 'power2.inOut' }, post + 0.25);
-  var add = post + 1.0;
-  tl.to($('[data-crev]'), { autoAlpha: 0, duration: 0.15 }, add); show($('[data-cdone]'), add + 0.1, 0.25);
+  // The analyst asks for a change in the chat. Clarity writes it in as a proposed change, marked, and leaves the decision to her.
+  var c = s + (MOBILE ? 4.6 : 4.0);
+  if (MOBILE) chatMove(true, c - 0.55);
+  var sent = ask('Also cover credits issued while the tablet is offline.', $('[data-m4]'), c, 1.25);
+  arrive($('[data-m5]'), sent + 0.5);
+  var add = sent + 1.5;
+  tl.to($('[data-rev]'), { autoAlpha: 0, duration: 0.15 }, add); show($('[data-done]'), add + 0.1, 0.25);
+  if (MOBILE){ chatMove(false, add + 1.15); add += 1.5; }
   appear($('[data-c4]'), add, 0.45);
-  tl.fromTo($('[data-new]'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.6, ease: 'power1.in', immediateRender: false }, add + 1.9);
 
-  // She approves it; the process owner signs it off; only then does it leave.
-  var a = add + 1.8;
-  tl.to($('[data-cmt]'), { autoAlpha: 0, duration: 0.3 }, a - 0.7);
-  show($('[data-abtn]'), a - 0.5, 0.25);
-  press($('[data-abtn]'), a + 0.15);
-  tl.to($('[data-abtn]'), { autoAlpha: 0, duration: 0.12 }, a + 0.25);
-  pop($('[data-appr]'), a + 0.3);
-  tl.to($('[data-nr]'), { autoAlpha: 0, duration: 0.25 }, a + 0.3);
-  tl.to(cursor, { autoAlpha: 0, duration: 0.3 }, a + 0.6);
-  pop($('[data-sign]'), a + 1.15);
-  pop($('[data-jira]'), a + 1.95);
-  finish(a + 4.2);
+  // She accepts it as it stands; the mark goes and the requirement is settled. Then the process owner signs it off.
+  var a = add + 1.75;
+  appear($('[data-dec]'), add + 0.65, 0.25);
+  press($('[data-acc]'), a, true);
+  tl.to($('[data-dec]'), { autoAlpha: 0, duration: 0.15 }, a + 0.15);
+  tl.fromTo($('[data-new]'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.35, immediateRender: false }, a + 0.2);
+  tl.to($('[data-nr]'), { autoAlpha: 0, duration: 0.25 }, a + 0.2);
+  tl.to(cursor, { autoAlpha: 0, duration: 0.3 }, a + 0.45);
+  if (!MOBILE) chatMove(false, a + 0.4);
+  var r = a + (MOBILE ? 0.45 : 1.0);
+  pop($('[data-appr]'), r);
+  pop($('[data-sign]'), r + 0.85);
+  pop($('[data-jira]'), r + 1.65);
+  finish(r + 3.9);
 
 })();
 </script>
